@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7f5">
+<title>Budget Management</title>
+<style>
+:root{--bg:#f4f7f5;--surface:#fff;--surface2:#f8faf9;--line:#e5ebe7;--text:#24332b;--muted:#829087;--green:#279b62;--green2:#e6f5ec;--lime:#b9e77a;--red:#d95d62;--amber:#c18a36;--blue:#5c8fc7;--shadow:0 5px 20px rgba(34,64,47,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}.sidebar{background:#142b46;border-right:1px solid #203b59;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#bce77d,#62c88b);display:grid;place-items:center;color:#17442d;font-weight:900;font-size:20px}.brand strong{display:block;font-size:16px;color:#fff}.brand small{color:#b6c7d9;font-size:11px}.navlabel{font-size:10px;font-weight:800;letter-spacing:1.1px;color:#9eb3c9;padding:0 11px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{width:100%;border:0;background:transparent;color:#d2deea;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:11px;font-weight:600;font-size:13px}.nav button .ico{width:20px;text-align:center;font-size:16px}.nav button:hover{background:#203b59}.nav button.active{background:#dcecff;color:#1d4c7d}.sidebottom{margin-top:auto;border-top:1px solid #35506c;padding:16px 8px 0;color:#b6c7d9;font-size:11px;line-height:1.6}.main{min-width:0;padding:26px 30px 50px;max-width:1600px;width:100%;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.welcome h1{font-size:23px;margin:0 0 5px;letter-spacing:-.5px}.welcome p{margin:0;color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:9px}.localpill{border:1px solid var(--line);background:#fff;color:#6e7c73;padding:8px 12px;border-radius:30px;font-size:11px}.mobilebrand,.mobilemenu{display:none}.page{display:none}.page.active{display:block}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:5px 0 18px}.heading h2{font-size:20px;margin:0 0 5px}.heading p{margin:0;color:var(--muted);font-size:12px}.heading select{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:var(--text)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-width:0}.metriccard{position:relative;overflow:hidden}.metriccard:after{content:"";position:absolute;width:65px;height:65px;border-radius:50%;right:-20px;top:-20px;background:#eaf6ee}.metric-label{font-size:11px;color:var(--muted);font-weight:600}.metric{font-size:24px;font-weight:800;margin:10px 0 5px;letter-spacing:-.5px;color:#24372c}.hint{font-size:10px;color:#9aa69e}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.two{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:14px}.card h3{font-size:14px;margin:0 0 15px}.chart{height:205px;display:flex;align-items:end;gap:13px;padding:12px 5px 0}.barcol{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:7px;min-width:0}.bars{height:170px;width:100%;display:flex;align-items:end;justify-content:center;gap:4px}.bar{width:min(20px,40%);border-radius:5px 5px 2px 2px;background:#79c99b;min-height:2px}.bar.exp{background:#c4e58d}.barcol small{font-size:10px;color:var(--muted)}.legend{display:flex;gap:16px;color:var(--muted);font-size:10px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#79c99b}.dot.lime{background:#c4e58d}.empty{padding:25px 10px;text-align:center;color:var(--muted);font-size:12px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field label{display:block;font-size:11px;color:#718078;margin:0 0 6px;font-weight:600}.field input,.field select{width:100%;background:#fff;color:var(--text);border:1px solid #dfe7e1;border-radius:9px;padding:11px 12px;outline:none}.field input:focus,.field select:focus{border-color:#72bd91;box-shadow:0 0 0 3px #e8f5ec}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid #dce6df;background:#fff;color:#506057;border-radius:9px;padding:9px 13px;font-weight:650;font-size:12px}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn.primary:hover{background:#208451}.btn.danger{color:var(--red)}.btn.ghost{background:transparent}.tablewrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #edf1ee;font-size:11px}th{color:#849188;font-weight:700;background:#fafcfb}td{color:#425148}.tag{font-size:10px;padding:4px 8px;border-radius:20px;background:#f0f3f1;color:#718078}.tag.paid{color:#218653;background:#e7f5ec}.tag.due{color:#a97927;background:#fff5df}.sectiongap{margin-top:14px}.notice{border:1px solid #d5eadc;background:#f0f8f2;color:#52745e;border-radius:11px;padding:12px 14px;font-size:12px;line-height:1.6}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.muted{color:var(--muted)}.hide{display:none!important}.quick{display:flex;gap:8px;flex-wrap:wrap}.quick .btn{font-size:11px}.balance-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf1ee;font-size:12px}.balance-line:last-child{border:0}.mobile-nav{display:none}
+@media(max-width:900px){.app{grid-template-columns:205px minmax(0,1fr)}.main{padding:22px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.app{display:block}.sidebar{display:none}.main{padding:16px 14px 88px}.topbar{margin-bottom:20px}.mobilebrand{display:flex;align-items:center;gap:9px}.mobilebrand .logo{width:34px;height:34px}.mobilebrand strong{font-size:14px}.mobilemenu{display:block;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px}.welcome{display:none}.topright .localpill{display:none}.heading{align-items:flex-start;flex-direction:column}.heading select{width:100%}.grid{gap:9px}.card{padding:13px;border-radius:12px}.metric{font-size:20px}.two,.split{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}.mobile-nav button{border:0;background:transparent;color:#849188;display:grid;justify-items:center;gap:3px;font-size:9px;padding:5px 4px;min-width:0}.mobile-nav button.active{color:var(--green);font-weight:800}.mobile-nav span{font-size:17px}.chart{height:180px}}
+
+.dashboard-charts{grid-template-columns:1.45fr 1fr}
+.dashboard-lower{display:grid;grid-template-columns:1.35fr 1fr .8fr;gap:13px;margin-top:13px;align-items:stretch}
+#dashboard .card{background:linear-gradient(145deg,#fff,#fbfcff);border-color:#dfe6ef}
+#dashboard .heading{margin-top:2px}
+#dashboard .metriccard{text-align:center}
+#dashboard .metriccard:after{display:none}
+#dashboard .metric{font-size:22px}
+#dashboard .metric-label{color:#526276;font-size:12px}
+#dashboard .hint{color:#738196}
+#dashboard .tablewrap{margin-top:0}
+#dashboard table{min-width:490px}
+#dashboard th,#dashboard td{text-align:center;padding:9px 7px}
+#dashboard th{background:#f1f5fa;color:#5d6d82}
+#dashboard .chart{height:190px}
+#dashboard .bar{background:#54ae70;width:min(27px,70%)}
+#dashboard .bar.exp{background:#dc7373}
+.donut-area{display:flex;align-items:center;justify-content:center;gap:18px;min-height:190px}
+.donut{width:154px;height:154px;border-radius:50%;background:conic-gradient(#4b91d9 0 14%,#e5a34e 14% 20%,#50ae70 20% 32%,#9271d4 32% 46%,#df7eae 46% 55%,#cbd5e1 55% 100%);display:grid;place-items:center;flex:none;position:relative}
+.donut:before{content:"";position:absolute;inset:23px;background:#fff;border-radius:50%}
+.donut-center{z-index:1;display:grid;text-align:center;gap:4px}
+.donut-center b{font-size:16px;color:#27364a}
+.donut-center small{font-size:10px;color:#7b8796}
+.donut-legend{display:grid;gap:8px;min-width:135px;font-size:10px;color:#596a7f}
+.donut-legend div{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.donut-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:5px}
+.car-summary{display:grid;gap:10px;margin:5px 0 15px}
+.car-summary div{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#667488}
+.car-summary b{color:#26384d}
+.car-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.car-option{border:1px solid #dce4ed;border-radius:10px;padding:10px;text-align:center;font-size:11px;color:#536479}
+.car-option b{display:block;font-size:17px;margin-top:5px;color:#26384d}
+.car-option.selected{background:#eef8f0;border-color:#7fbd8d}
+.commitment-total{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e9edf2;padding-top:12px;margin-top:10px;font-size:11px}
+.commitment-total b{color:#26384d}
+#dashboard .balance-line{font-size:11px}
+@media(max-width:1000px){.dashboard-lower{grid-template-columns:1fr 1fr}.dashboard-lower>div:first-child{grid-column:1/-1}}
+@media(max-width:650px){.dashboard-lower,.dashboard-charts{grid-template-columns:1fr}.dashboard-lower>div:first-child{grid-column:auto}.donut-area{gap:12px}.donut{width:130px;height:130px}.donut-legend{min-width:120px}#dashboard .metric{font-size:18px}#dashboard .metric-label{font-size:10px}}
+
+
+.expense-compare{margin-bottom:14px}
+.compare-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.compare-head h3{margin:0 0 5px}
+.compare-head p{font-size:11px;margin:0}
+.compare-controls{display:flex;align-items:center;gap:8px;font-size:11px;color:#6f7d73}
+.compare-controls select{min-width:170px;max-width:100%;background:#fff;border:1px solid #dfe7e1;border-radius:9px;padding:9px;color:#26372e}
+.compare-summary{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.compare-stat{background:#f5f9f6;border:1px solid #e4eee7;border-radius:10px;padding:10px 13px;min-width:130px}
+.compare-stat small{display:block;color:#829087;font-size:10px;margin-bottom:5px}
+.compare-stat b{font-size:16px;color:#2b6844}
+.compare-bars{display:flex;align-items:end;gap:8px;height:145px;padding:12px 4px 0;border-bottom:1px solid #e8eee9;margin:10px 0 12px;overflow-x:auto}
+.compare-bar-col{height:100%;min-width:38px;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px}
+.compare-bar{width:22px;max-width:70%;background:#72bd8b;border-radius:5px 5px 0 0;min-height:2px}
+.compare-bar-col small{font-size:9px;color:#7d8a82;white-space:nowrap}
+.compare-bar-col b{font-size:9px;color:#5b6b60;font-weight:600}
+@media(max-width:650px){.compare-head{align-items:flex-start;flex-direction:column;width:100%}.compare-controls{width:100%;justify-content:space-between}.compare-controls select{flex:1;min-width:0}.compare-bars{height:125px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">B</div><div><strong>Budget Management</strong><small>الميزانية الشخصية</small></div></div>
+ <div><div class="navlabel">القائمة الرئيسية</div><nav class="nav" id="nav">
+ <button class="active" data-page="dashboard"><span class="ico">⌂</span>الرئيسية</button>
+ <button data-page="budget"><span class="ico">▤</span>الميزانية الشهرية</button>
+ <button data-page="income"><span class="ico">↗</span>الدخل والإعدادات</button>
+ <button data-page="debts"><span class="ico">◈</span>الالتزامات والقروض</button>
+ <button data-page="school"><span class="ico">▣</span>المدارس</button>
+ <button data-page="cars"><span class="ico">🚘</span>خطة العربيات</button>
+ <button data-page="reports"><span class="ico">◷</span>تحليل وتقارير</button>
+ <button data-page="backup"><span class="ico">⚙</span>الإعدادات</button>
+ </nav></div>
+ <div class="sidebottom">بياناتك محلية وخاصة<br>الأرقام محفوظة على هذا الجهاز.</div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div class="mobilebrand"><div class="logo">B</div><strong>Budget Management</strong></div>
+  <div class="welcome"><h1 id="welcomeTitle">Financial Overview</h1><p>Personal finance dashboard · Your data stays on this device.</p></div>
+  <div class="topright"><span class="localpill">● LOCAL & PRIVATE</span><span class="localpill" id="today"></span><button class="mobilemenu" onclick="toggleMobileNav()">☰</button></div>
+ </header>
+ <section class="page active" id="dashboard" dir="rtl">
+  <div class="heading"><div><h2>الرئيسية</h2><p>ملخص الميزانية الشخصية وخطة العربيات</p></div><select id="dashMonth"></select></div>
+  <div class="grid overview-kpis">
+   <div class="card metriccard"><div class="metric-label">سعر الصرف</div><div class="metric" id="dRate">54.37</div><div class="hint">جنيه / دولار</div></div>
+   <div class="card metriccard"><div class="metric-label">إجمالي المصاريف الشهرية</div><div class="metric negative" id="dExpense">EGP 0</div><div class="hint">المصاريف المخططة والمسجلة</div></div>
+   <div class="card metriccard"><div class="metric-label">إجمالي الدخل الشهري</div><div class="metric positive" id="dIncome">EGP 0</div><div class="hint">الدخل بعد تحويل الدولار</div></div>
+   <div class="card metriccard"><div class="metric-label">المتبقي هذا الشهر</div><div class="metric positive" id="dBalance">EGP 0</div><div class="hint" id="dMonthLabel">الشهر المحدد</div></div>
+  </div>
+  <div class="two dashboard-charts">
+   <div class="card"><h3>ملخص المتبقي الشهري</h3><div class="chart" id="cashChart"></div><div class="legend"><span><i class="dot"></i>متبقي موجب</span><span><i class="dot lime"></i>متبقي سالب</span></div></div>
+   <div class="card"><h3>توزيع المصاريف الشهرية</h3><div class="donut-area"><div class="donut" id="expenseDonut"><div class="donut-center"><b id="donutTotal">EGP 0</b><small>إجمالي المصاريف</small></div></div><div id="expenseLegend" class="donut-legend"></div></div></div>
+  </div>
+  <div class="dashboard-lower">
+   <div class="card"><h3>تفاصيل الميزانية الشهرية</h3><div class="tablewrap"><table><thead><tr><th>الشهر</th><th>الدخل (جنيه)</th><th>إجمالي المصاريف (جنيه)</th><th>المتبقي (جنيه)</th></tr></thead><tbody id="dashboardMonthRows"></tbody></table></div></div>
+   <div class="card"><h3>خطة العربيات 🚘</h3><div class="car-summary"><div><span>ميزانية العربيات</span><b id="dashCarBudget">EGP 5,000,000</b></div><div><span>قيمة بيع العربية</span><b id="dashCarSale">EGP 0</b></div><div><span>المدخرات والمقدم</span><b id="dashCarSavings">EGP 0</b></div><div><span>المبلغ المطلوب تمويله</span><b id="dashCarFinance">EGP 0</b></div></div><div class="car-options" id="dashCarOptions"><div class="car-option">36 شهر<br><b>—</b></div><div class="car-option selected">42 شهر<br><b>—</b></div></div><button class="btn primary" onclick="go('cars')">تفاصيل خطة العربيات</button></div>
+   <div class="card"><h3>الالتزامات الحالية</h3><div id="upcoming" class="empty">أضف التزامات لعرضها هنا.</div><div class="commitment-total"><span>إجمالي الديون المسجلة</span><b id="dDebt">EGP 0</b></div></div>
+  </div>
+  <div class="card sectiongap"><h3>اختصارات سريعة</h3><div class="quick"><button class="btn primary" onclick="go('budget')">إضافة مصروف</button><button class="btn" onclick="go('income')">تعديل الدخل وسعر الصرف</button><button class="btn" onclick="go('debts')">إدارة الالتزامات والقروض</button><button class="btn" onclick="go('reports')">عرض التقارير</button></div></div>
+ </section>
+ <section class="page" id="budget"><div class="heading"><div><h2>Monthly Budget</h2><p>Plan income, expenses, due dates, and payment status.</p></div><select id="budgetMonth"></select></div>
+  <div class="card"><h3>Add Budget Item</h3><form id="itemForm" class="formgrid">
+   <div class="field"><label>Description</label><input id="itemName" required placeholder="e.g. Household expenses"></div><div class="field"><label>Category</label><select id="itemCategory"><option>Household</option><option>School</option><option>Car installment</option><option>Personal</option><option>Medical</option><option>Credit card</option><option>Loan</option><option>Transport</option><option>Other</option></select></div><div class="field"><label>Amount (EGP)</label><input id="itemAmount" type="number" min="0" step=".01" required></div><div class="field"><label>Due date</label><input id="itemDue" type="date"></div><div class="field"><label>Status</label><select id="itemStatus"><option value="planned">Planned</option><option value="paid">Paid</option></select></div><div class="field"><label>Repeat monthly?</label><select id="itemRepeat"><option value="no">No</option><option value="yes">Yes</option></select></div>
+   <div class="actions" style="grid-column:1/-1"><button class="btn primary">Add to budget</button></div></form></div>
+  <div class="grid sectiongap"><div class="card"><div class="metric-label">Income</div><div class="metric positive" id="bIncome">EGP 0</div></div><div class="card"><div class="metric-label">Expenses</div><div class="metric" id="bExpense">EGP 0</div></div><div class="card"><div class="metric-label">Remaining</div><div class="metric positive" id="bRemaining">EGP 0</div></div><div class="card"><div class="metric-label">Paid Items</div><div class="metric" id="bPaid">0 / 0</div></div></div>
+  <div class="card sectiongap"><h3>Budget Items</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Category</th><th>Due</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="itemRows"></tbody></table></div></div>
+ </section>
+ <section class="page" id="income"><div class="heading"><div><h2>Income & Settings</h2><p>Manage income sources and currency conversion.</p></div></div><div class="card"><form id="incomeForm" class="formgrid">
+  <div class="field"><label>Monthly USD Income</label><input id="usdIncome" type="number" min="0" step=".01"></div><div class="field"><label>Monthly EGP Income</label><input id="egpIncome" type="number" min="0" step=".01"></div><div class="field"><label>Additional Income (EGP)</label><input id="extraIncome" type="number" min="0" step=".01"></div><div class="field"><label>USD / EGP Exchange Rate</label><input id="exchangeRate" type="number" min=".01" step=".0001"></div><div class="field"><label>USD Share of Income (%)</label><input id="usdShare" type="number" min="0" max="100" step="1"></div><div class="field"><label>EGP Share of Income (%)</label><input id="egpShare" disabled></div><div class="actions" style="grid-column:1/-1"><button class="btn primary">Save Income Settings</button></div></form></div><div class="card sectiongap"><h3>Calculated Monthly Income</h3><div class="metric positive" id="incomeTotal">EGP 0</div><p class="muted" id="incomeBreakdown" style="font-size:12px"></p></div></section>
+ <section class="page" id="debts"><div class="heading"><div><h2>Loans & Debts</h2><p>Track balances, monthly payments, and due dates.</p></div></div><div class="card"><h3>Add Debt or Installment</h3><form id="debtForm" class="formgrid"><div class="field"><label>Name</label><input id="debtName" required placeholder="Personal loan / credit card"></div><div class="field"><label>Outstanding Balance (EGP)</label><input id="debtBalance" type="number" min="0" required></div><div class="field"><label>Monthly Payment (EGP)</label><input id="debtMonthly" type="number" min="0"></div><div class="field"><label>Interest Rate (% annual)</label><input id="debtRate" type="number" min="0" step=".01"></div><div class="field"><label>Due Date</label><input id="debtDue" type="date"></div><div class="field"><label>End Date</label><input id="debtEnd" type="date"></div><div class="actions" style="grid-column:1/-1"><button class="btn primary">Add Debt</button></div></form></div><div class="card sectiongap"><h3>Tracked Debts</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Balance</th><th>Monthly Payment</th><th>Rate</th><th>Due</th><th>Action</th></tr></thead><tbody id="debtRows"></tbody></table></div></div></section>
+ <section class="page" id="school"><div class="heading"><div><h2>School Fees Planner</h2><p>Split annual tuition into scheduled installments.</p></div></div><div class="card"><form id="schoolForm" class="formgrid"><div class="field"><label>Annual School Fees (EGP)</label><input id="annualFees" type="number" min="0"></div><div class="field"><label>Number of Installments</label><input id="schoolCount" type="number" min="1" max="12" value="4"></div><div class="field"><label>Expected Annual Increase (%)</label><input id="schoolIncrease" type="number" min="0" step=".1" value="10"></div><div class="actions" style="grid-column:1/-1"><button class="btn primary">Calculate Plan</button></div></form><div id="schoolPlan" class="sectiongap muted">Enter your annual fees to calculate installment amounts.</div></div></section>
+ <section class="page" id="cars"><div class="heading"><div><h2>Car Financing Planner</h2><p>Compare financing options and estimate monthly payments.</p></div></div><div class="card"><form id="carForm" class="formgrid"><div class="field"><label>Total Car Budget (EGP)</label><input id="carBudget" type="number" min="0" value="5000000"></div><div class="field"><label>Current Car Sale Value (EGP)</label><input id="carSale" type="number" min="0"></div><div class="field"><label>Savings Allocated (EGP)</label><input id="carSavings" type="number" min="0"></div><div class="field"><label>Additional Down Payment (EGP)</label><input id="carDown" type="number" min="0"></div><div class="field"><label>Annual Interest Rate (%)</label><input id="carRate" type="number" min="0" step=".01"></div><div class="field"><label>Interest Method</label><select id="carMethod"><option value="reducing">Reducing balance</option><option value="flat">Flat rate</option></select></div><div class="actions" style="grid-column:1/-1"><button class="btn primary">Compare 36 & 42 Months</button></div></form><div id="carResults" class="split sectiongap"><div class="empty">Enter your assumptions and calculate financing scenarios.</div></div></div></section>
+ <section class="page" id="reports"><div class="heading"><div><h2>Reports & Insights</h2><p>Review your planned monthly cash flow and compare the same expense across months.</p></div></div>
+ <div class="card sectiongap expense-compare" dir="rtl">
+  <div class="compare-head"><div><h3>مقارنة نفس المصروف بين الشهور</h3><p class="muted">اختار بند زي الكهرباء أو المياه وشوف دفعته كام في كل شهر.</p></div>
+   <div class="compare-controls"><label for="compareItem">المصروف</label><select id="compareItem"><option value="">أضف مصروفات أولاً</option></select></div>
+  </div>
+  <div class="compare-summary" id="compareSummary"><div class="empty">سجّل نفس اسم المصروف في الشهور المختلفة عشان يظهر هنا.</div></div>
+  <div class="compare-bars" id="compareBars"></div>
+  <div class="tablewrap"><table><thead><tr><th>الشهر</th><th>المبلغ (جنيه)</th><th>الفرق عن الشهر السابق</th></tr></thead><tbody id="compareRows"></tbody></table></div>
+ </div><div class="grid"><div class="card"><div class="metric-label">Total Planned Expenses</div><div class="metric" id="rExpenses">EGP 0</div></div><div class="card"><div class="metric-label">Paid Expenses</div><div class="metric positive" id="rPaid">EGP 0</div></div><div class="card"><div class="metric-label">Unpaid Expenses</div><div class="metric" id="rUnpaid">EGP 0</div></div><div class="card"><div class="metric-label">Debt Balances</div><div class="metric" id="rDebt">EGP 0</div></div></div><div class="card sectiongap"><h3>Monthly Expense Summary</h3><div class="tablewrap"><table><thead><tr><th>Month</th><th>Income</th><th>Expenses</th><th>Remaining</th></tr></thead><tbody id="reportRows"></tbody></table></div></div></section>
+ <section class="page" id="backup"><div class="heading"><div><h2>Backup & Privacy</h2><p>Your financial information belongs to you.</p></div></div><div class="notice">This app stores data locally in this browser on this device. Sharing the website link does not share your budget. Clearing browser data may erase your records, so export a backup regularly. No account or cloud database is required.</div><div class="card sectiongap"><h3>Data Management</h3><div class="actions"><button class="btn primary" id="exportBtn">Export JSON Backup</button><label class="btn" for="importFile">Import Backup</label><input id="importFile" class="hide" type="file" accept="application/json"><button class="btn danger" id="resetBtn">Reset All Data</button></div><p class="muted" style="font-size:12px">Import replaces the data currently stored in this browser. Export before importing if you want to keep a copy.</p></div></section>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav">
+ <button class="active" data-page="dashboard"><span>▦</span>Overview</button><button data-page="budget"><span>▤</span>Budget</button><button data-page="income"><span>↗</span>Income</button><button data-page="debts"><span>◈</span>Debts</button><button data-page="cars"><span>🚘</span>Cars</button><button data-page="reports"><span>▥</span>Reports</button>
+</nav>
+<script>
+const KEY='budget-management-v2';
+const months=['December 2026','January 2027','February 2027','March 2027','April 2027','May 2027','June 2027','July 2027','August 2027'];
+const fresh=()=>({income:{usd:0,egp:0,extra:0,rate:50,usdShare:70},items:[],debts:[],school:{annual:0,count:4,increase:10},car:{budget:5000000,sale:0,savings:0,down:0,rate:0,method:'reducing'}});
+let db;try{db={...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')};db.income={...fresh().income,...db.income};db.school={...fresh().school,...db.school};db.car={...fresh().car,...db.car};db.items=db.items||[];db.debts=db.debts||[]}catch(e){db=fresh()}
+const $=id=>document.getElementById(id),n=v=>Math.max(0,Number(v)||0),fmt=v=>'EGP '+n(v).toLocaleString('en-US',{maximumFractionDigits:0}),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function totalIncome(){return n(db.income.usd)*n(db.income.rate)+n(db.income.egp)+n(db.income.extra)}
+function monthItems(m){return db.items.filter(x=>x.month===m)}
+function monthExpense(m){return monthItems(m).reduce((s,x)=>s+n(x.amount),0)}
+function debtTotal(){return db.debts.reduce((s,x)=>s+n(x.balance),0)}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));const titles={dashboard:'Financial Overview',budget:'Monthly Budget',income:'Income & Settings',debts:'Loans & Debts',school:'School Fees Planner',cars:'Car Financing Planner',reports:'Reports & Insights',backup:'Backup & Privacy'};$('welcomeTitle').textContent=titles[p]||'Budget Management';window.scrollTo({top:0,behavior:'smooth'});$('mobileNav').classList.remove('open')}
+window.go=go;window.toggleMobileNav=()=>{const nav=$('mobileNav');nav.style.display=nav.style.display==='none'?'flex':'flex'};
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+months.forEach(m=>{$('dashMonth').add(new Option(m,m));$('budgetMonth').add(new Option(m,m))});$('dashMonth').value=months[0];$('budgetMonth').value=months[0];
+function render(){
+ const m=$('dashMonth').value||months[0],bm=$('budgetMonth').value||months[0],inc=totalIncome(),exp=monthExpense(m);
+ $('dIncome').textContent=fmt(inc);$('dExpense').textContent=fmt(exp);$('dBalance').textContent=fmt(inc-exp);$('dDebt').textContent=fmt(debtTotal());$('dRate').textContent=n(db.income.rate).toLocaleString('en-US',{maximumFractionDigits:2});$('dMonthLabel').textContent=m;
+ $('bIncome').textContent=fmt(inc);$('bExpense').textContent=fmt(monthExpense(bm));$('bRemaining').textContent=fmt(inc-monthExpense(bm));
+ let its=monthItems(bm);$('bPaid').textContent=its.filter(x=>x.status==='paid').length+' / '+its.length;
+ $('itemRows').innerHTML=its.length?its.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.category)}</td><td>${x.due||'—'}</td><td>${fmt(x.amount)}</td><td><span class="tag ${x.status==='paid'?'paid':'due'}">${x.status}</span></td><td><button class="btn ghost" onclick="toggleItem('${x.id}')">Toggle</button> <button class="btn ghost danger" onclick="deleteItem('${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No budget items for this month yet.</td></tr>';
+ const monthBalances=months.map(mm=>({month:mm,expense:monthExpense(mm),balance:inc-monthExpense(mm)}));const maxBar=Math.max(1,...monthBalances.map(x=>Math.abs(x.balance)));$('cashChart').innerHTML=monthBalances.map(x=>`<div class="barcol"><div class="bars"><div class="bar ${x.balance<0?'exp':''}" style="height:${Math.max(3,Math.abs(x.balance)/maxBar*92)}%"></div></div><small>${x.month.split(' ')[0].slice(0,3)}</small></div>`).join('');
+ $('dashboardMonthRows').innerHTML=monthBalances.map(x=>`<tr><td>${x.month}</td><td>${fmt(inc)}</td><td>${fmt(x.expense)}</td><td style="font-weight:800;color:${x.balance<0?'#c65358':'#27864e'}">${fmt(x.balance)}</td></tr>`).join('');
+ const categories=['Household','Personal','Car installment','School','Credit card','Other'];const palette=['#4b91d9','#e5a34e','#50ae70','#9271d4','#df7eae','#cbd5e1'];const catTotals=categories.map(c=>({name:c,value:monthItems(m).filter(x=>x.category===c).reduce((a,x)=>a+n(x.amount),0)}));const catSum=catTotals.reduce((a,x)=>a+x.value,0);let angle=0;const stops=catTotals.map((x,i)=>{const a=catSum?x.value/catSum*100:0;const part=`${palette[i]} ${angle}% ${angle+a}%`;angle+=a;return part}).join(',');$('expenseDonut').style.background=catSum?`conic-gradient(${stops})`:'conic-gradient(#e8edf2 0 100%)';$('donutTotal').textContent=fmt(catSum);$('expenseLegend').innerHTML=catTotals.filter(x=>x.value>0).map((x)=>`<div><span><i style="background:${palette[categories.indexOf(x.name)]}"></i>${x.name}</span><b>${catSum?(x.value/catSum*100).toFixed(1):0}%</b></div>`).join('')||'<small class="muted">لا توجد مصروفات مسجلة لهذا الشهر</small>';
+ $('dashCarBudget').textContent=fmt(db.car.budget);$('dashCarSale').textContent=fmt(db.car.sale);$('dashCarSavings').textContent=fmt(db.car.savings+db.car.down);const carPrincipal=Math.max(0,n(db.car.budget)-n(db.car.sale)-n(db.car.savings)-n(db.car.down));$('dashCarFinance').textContent=fmt(carPrincipal);const cr=n(db.car.rate)/1200;const carPay=t=>db.car.method==='flat'?carPrincipal*(1+n(db.car.rate)/100*t/12)/t:(cr===0?carPrincipal/t:carPrincipal*cr/(1-Math.pow(1+cr,-t)));$('dashCarOptions').innerHTML=[36,42].map(t=>`<div class="car-option ${t===42?'selected':''}">${t} شهر<br><b>${fmt(carPay(t))}</b><small> / شهر</small></div>`).join('');
+ let up=db.items.filter(x=>x.status!=='paid'&&x.due).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);
+ $('upcoming').innerHTML=up.length?up.map(x=>`<div class="balance-line"><span>${esc(x.name)}<br><small class="muted">${x.due}</small></span><b>${fmt(x.amount)}</b></div>`).join(''):(db.debts.length?db.debts.slice(0,5).map(x=>`<div class="balance-line"><span>${esc(x.name)}<br><small class="muted">قسط شهري</small></span><b>${fmt(x.monthly)}</b></div>`).join(''):'<div class="empty">أضف التزامات لعرضها هنا.</div>');
+ $('incomeTotal').textContent=fmt(inc);$('incomeBreakdown').textContent=`USD ${n(db.income.usd).toLocaleString()} × ${n(db.income.rate)} + EGP ${n(db.income.egp).toLocaleString()} + additional EGP ${n(db.income.extra).toLocaleString()}`;
+ $('debtRows').innerHTML=db.debts.length?db.debts.map(d=>`<tr><td>${esc(d.name)}</td><td>${fmt(d.balance)}</td><td>${fmt(d.monthly)}</td><td>${n(d.rate)}%</td><td>${d.due||'—'}</td><td><button class="btn ghost danger" onclick="deleteDebt('${d.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No debts tracked yet.</td></tr>';
+ let all=db.items,paid=all.filter(x=>x.status==='paid').reduce((s,x)=>s+n(x.amount),0),unpaid=all.filter(x=>x.status!=='paid').reduce((s,x)=>s+n(x.amount),0);
+ $('rExpenses').textContent=fmt(all.reduce((s,x)=>s+n(x.amount),0));$('rPaid').textContent=fmt(paid);$('rUnpaid').textContent=fmt(unpaid);$('rDebt').textContent=fmt(debtTotal());
+ $('reportRows').innerHTML=months.map(mm=>`<tr><td>${mm}</td><td>${fmt(inc)}</td><td>${fmt(monthExpense(mm))}</td><td>${fmt(inc-monthExpense(mm))}</td></tr>`).join('');
+ const names=[...new Set(db.items.map(x=>String(x.name||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ const compare=$('compareItem'), prior=compare.value;
+ compare.innerHTML=names.length?names.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join(''):'<option value="">لا توجد مصروفات مسجلة</option>';
+ if(names.includes(prior))compare.value=prior;
+ const chosen=compare.value;
+ if(chosen){
+  const values=months.map(mm=>({month:mm,amount:db.items.filter(x=>x.month===mm&&String(x.name||'').trim()===chosen).reduce((sum,x)=>sum+n(x.amount),0)}));
+  const active=values.filter(x=>x.amount>0),sum=active.reduce((a,x)=>a+x.amount,0),avg=active.length?sum/active.length:0,max=Math.max(1,...values.map(x=>x.amount));
+  $('compareSummary').innerHTML=`<div class="compare-stat"><small>إجمالي الفترة</small><b>${fmt(sum)}</b></div><div class="compare-stat"><small>متوسط الشهر المسجل</small><b>${fmt(avg)}</b></div><div class="compare-stat"><small>عدد الشهور المسجلة</small><b>${active.length} من ${months.length}</b></div>`;
+  $('compareBars').innerHTML=values.map(x=>`<div class="compare-bar-col"><b>${x.amount?fmt(x.amount).replace('EGP ',''):'—'}</b><div class="compare-bar" style="height:${x.amount?Math.max(3,x.amount/max*78):2}px"></div><small>${x.month.split(' ')[0].slice(0,3)}</small></div>`).join('');
+  let previous=null;
+  $('compareRows').innerHTML=values.map(x=>{const diff=previous===null?null:x.amount-previous;previous=x.amount;return `<tr><td>${x.month}</td><td>${fmt(x.amount)}</td><td style="color:${diff===null?'#829087':diff>0?'#c65358':diff<0?'#27864e':'#829087'}">${diff===null?'—':(diff>0?'+':'')+fmt(diff)}</td></tr>`}).join('');
+ }else{
+  $('compareSummary').innerHTML='<div class="empty">سجّل مصروفات بنفس الاسم في أكتر من شهر عشان تقارنها.</div>';
+  $('compareBars').innerHTML='';$('compareRows').innerHTML='<tr><td colspan="3" class="empty">لا توجد بيانات للمقارنة.</td></tr>';
+ }
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.toggleItem=id=>{let x=db.items.find(x=>x.id===id);if(x){x.status=x.status==='paid'?'planned':'paid';persist()}};
+window.deleteItem=id=>{if(confirm('Delete this budget item?')){db.items=db.items.filter(x=>x.id!==id);persist()}};
+window.deleteDebt=id=>{if(confirm('Delete this debt record?')){db.debts=db.debts.filter(x=>x.id!==id);persist()}};
+$('itemForm').onsubmit=e=>{e.preventDefault();let m=$('budgetMonth').value,item={id:uid(),month:m,name:$('itemName').value.trim(),category:$('itemCategory').value,amount:n($('itemAmount').value),due:$('itemDue').value,status:$('itemStatus').value};db.items.push(item);if($('itemRepeat').value==='yes'){let start=months.indexOf(m);months.slice(start+1).forEach(mm=>db.items.push({...item,id:uid(),month:mm,status:'planned'}))}e.target.reset();persist()};
+$('budgetMonth').onchange=render;$('dashMonth').onchange=render;$('compareItem').onchange=render;
+$('incomeForm').onsubmit=e=>{e.preventDefault();db.income={usd:n($('usdIncome').value),egp:n($('egpIncome').value),extra:n($('extraIncome').value),rate:n($('exchangeRate').value),usdShare:n($('usdShare').value)};persist();alert('Income settings saved.')};
+$('debtForm').onsubmit=e=>{e.preventDefault();db.debts.push({id:uid(),name:$('debtName').value.trim(),balance:n($('debtBalance').value),monthly:n($('debtMonthly').value),rate:n($('debtRate').value),due:$('debtDue').value,end:$('debtEnd').value});e.target.reset();persist()};
+$('schoolForm').onsubmit=e=>{e.preventDefault();db.school={annual:n($('annualFees').value),count:Math.max(1,Math.min(12,Math.floor(n($('schoolCount').value)))),increase:n($('schoolIncrease').value)};let s=db.school,per=s.annual/s.count,next=s.annual*(1+s.increase/100);$('schoolPlan').innerHTML=`<div class="grid"><div class="card"><div class="metric-label">Each Installment</div><div class="metric">${fmt(per)}</div></div><div class="card"><div class="metric-label">Next Year Estimate</div><div class="metric">${fmt(next)}</div></div></div><p class="muted">Annual fees are split into ${s.count} equal installments. Add each installment to the Monthly Budget on its due month.</p>`};
+$('carForm').onsubmit=e=>{e.preventDefault();db.car={budget:n($('carBudget').value),sale:n($('carSale').value),savings:n($('carSavings').value),down:n($('carDown').value),rate:n($('carRate').value),method:$('carMethod').value};let c=db.car,principal=Math.max(0,c.budget-c.sale-c.savings-c.down),r=c.rate/1200;$('carResults').innerHTML=[36,42].map(term=>{let payment=c.method==='flat'?principal*(1+c.rate/100*term/12)/term:(r===0?principal/term:principal*r/(1-Math.pow(1+r,-term)));let total=payment*term;return `<div class="card"><div class="metric-label">${term} MONTHS</div><div class="metric positive">${fmt(payment)}</div><p class="muted" style="font-size:12px">Estimated monthly payment</p><p style="font-size:12px">Financed amount: <b>${fmt(principal)}</b></p><p style="font-size:12px">Total repayment: <b>${fmt(total)}</b></p><p style="font-size:12px">Estimated interest: <b>${fmt(total-principal)}</b></p></div>`}).join('')};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='budget-management-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{try{let file=e.target.files[0];if(!file) return;let v=JSON.parse(await file.text());if(!v.income||!Array.isArray(v.items)||!Array.isArray(v.debts))throw Error();if(confirm('Replace current local data with this backup?')){db=v;persist();alert('Backup imported.')}}catch(err){alert('This backup file is not valid.')}e.target.value=''};
+$('resetBtn').onclick=()=>{if(confirm('Permanently clear all budget data stored in this browser?')){db=fresh();persist();location.reload()}};
+$('today').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+$('usdIncome').value=db.income.usd;$('egpIncome').value=db.income.egp;$('extraIncome').value=db.income.extra;$('exchangeRate').value=db.income.rate;$('usdShare').value=db.income.usdShare;$('egpShare').value=(100-db.income.usdShare)+'%';
+$('usdShare').oninput=()=>$('egpShare').value=(100-n($('usdShare').value))+'%';
+$('annualFees').value=db.school.annual;$('schoolCount').value=db.school.count;$('schoolIncrease').value=db.school.increase;
+$('carBudget').value=db.car.budget;$('carSale').value=db.car.sale;$('carSavings').value=db.car.savings;$('carDown').value=db.car.down;$('carRate').value=db.car.rate;$('carMethod').value=db.car.method;
+render();
+</script>
+</body>
+</html>
