@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Management</title>
+<style>
+:root{--navy:#172b46;--navy2:#203b5d;--blue:#2f80ed;--green:#36a66a;--red:#d94c55;--ink:#182438;--muted:#718096;--line:#e4eaf2;--bg:#f3f6fb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}.app{display:flex;min-height:100vh}.sidebar{width:235px;background:linear-gradient(180deg,var(--navy),#12243b);color:#fff;padding:22px 14px;flex-shrink:0}.brand{font-size:23px;font-weight:800;padding:10px 12px 28px;border-bottom:1px solid #ffffff24}.brand small{display:block;font-size:12px;color:#b9c9dc;font-weight:400;margin-top:8px}.nav{margin-top:22px;display:grid;gap:8px}.nav button{border:0;background:transparent;color:#dce7f4;text-align:right;padding:13px 15px;border-radius:10px;cursor:pointer}.nav button.active,.nav button:hover{background:#dcecff;color:#17416f}.main{flex:1;min-width:0}.top{background:#fff;border-bottom:1px solid var(--line);padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px}.top h1{font-size:22px;margin:0}.top p{margin:5px 0 0;color:var(--muted);font-size:12px}.wrap{padding:22px 26px;max-width:1600px;margin:auto}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.toolbar select,.toolbar input,.field input,.field select{border:1px solid #d8e1ec;background:#fff;border-radius:9px;padding:10px 12px;color:var(--ink);min-width:0}.btn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:10px 16px;cursor:pointer;font-weight:700}.btn.secondary{background:#e8f1fc;color:#23588e}.btn.danger{background:#fff0f0;color:#b63d45}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 3px 12px #1c355008}.metric .label{font-size:13px;color:var(--muted)}.metric .value{font-size:23px;font-weight:800;margin:12px 0 5px}.metric .sub{font-size:12px;color:var(--muted)}.green{color:var(--green)!important}.red{color:var(--red)!important}.section{margin-top:17px}.section h2{font-size:17px;margin:0 0 14px}.two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.chart{height:220px;display:flex;align-items:end;gap:12px;padding:12px 5px 0;border-bottom:1px solid var(--line)}.barcol{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;height:100%;font-size:11px;color:var(--muted)}.bar{width:min(42px,75%);background:#58b47b;border-radius:6px 6px 0 0;min-height:3px}.bar.negative{background:#e4777d}.barval{font-size:10px;color:#526176}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right}th{background:#f5f8fc;color:#516176;font-weight:700}td.pos{color:#168653;font-weight:700}td.neg{color:#c83f4b;font-weight:700}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:7px;font-size:12px;color:#617086}.field input,.field select{width:100%;font-size:14px}.actions{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.expense-list{display:grid;gap:9px}.expense-row{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;align-items:center;gap:10px;border:1px solid var(--line);padding:11px;border-radius:10px}.pill{font-size:11px;border-radius:20px;padding:5px 9px;background:#edf7f0;color:#23804d}.muted{color:var(--muted)}.hidden{display:none!important}.note{font-size:12px;color:var(--muted);line-height:1.7}.empty{padding:22px;text-align:center;color:var(--muted)}.footer{padding:22px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:195px}}
+@media(max-width:700px){.app{display:block}.sidebar{width:100%;padding:10px}.brand{padding:8px 10px 12px}.nav{display:flex;overflow:auto;margin-top:10px}.nav button{white-space:nowrap;padding:9px 12px}.top{padding:14px 16px}.wrap{padding:14px}.grid{gap:9px}.metric .value{font-size:18px}.formgrid{grid-template-columns:1fr 1fr}.expense-row{grid-template-columns:1fr 1fr}.expense-row .row-actions{grid-column:1/-1}.chart{gap:5px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar"><div class="brand">Management<small>إدارة الميزانية الشخصية</small></div><nav class="nav">
+<button class="active" data-page="dashboard">⌂ الرئيسية</button><button data-page="expenses">▤ المصروفات</button><button data-page="monthly">▥ مقارنة الشهور</button><button data-page="income">◉ الدخل والإعدادات</button><button data-page="commitments">▣ الالتزامات</button><button data-page="backup">⚙ النسخ الاحتياطي</button>
+</nav></aside>
+<main class="main"><header class="top"><div><h1 id="pageTitle">لوحة التحكم</h1><p>تابع دخلك ومصاريفك وقارن أداء كل شهر بالشهر السابق</p></div><div class="toolbar" style="margin:0"><select id="monthSelect" aria-label="الشهر"></select></div></header>
+<div class="wrap">
+<section id="dashboard" class="page">
+<div class="grid">
+<div class="card metric"><div class="label">إجمالي الدخل الشهري</div><div class="value" id="mIncome">0 جنيه</div><div class="sub">الدخل المسجل</div></div>
+<div class="card metric"><div class="label">إجمالي المصروفات</div><div class="value" id="mExpense">0 جنيه</div><div class="sub" id="expenseCompare">لا توجد مقارنة بعد</div></div>
+<div class="card metric"><div class="label">المتبقي هذا الشهر</div><div class="value" id="mRemain">0 جنيه</div><div class="sub">الدخل ناقص المصروفات</div></div>
+<div class="card metric"><div class="label">عدد بنود المصروفات</div><div class="value" id="mCount">0</div><div class="sub">بنود الشهر المحدد</div></div>
+</div>
+<div class="two section"><div class="card"><h2>المتبقي شهرياً</h2><div id="cashChart" class="chart"></div></div><div class="card"><h2>ملخص الشهر</h2><div id="monthSummary" class="note"></div></div></div>
+<div class="card section"><h2>مقارنة المصروفات بالشهر السابق</h2><div class="table-wrap"><table><thead><tr><th>البند</th><th>الشهر السابق</th><th>الشهر الحالي</th><th>الفرق</th><th>الحالة</th></tr></thead><tbody id="compareRows"></tbody></table></div></div>
+</section>
+<section id="expenses" class="page hidden">
+<div class="card"><h2>إضافة مصروف جديد</h2><form id="expenseForm" class="formgrid">
+<label class="field">اسم المصروف<input id="eName" placeholder="مثال: كهرباء، مياه، إنترنت" required></label>
+<label class="field">التصنيف<select id="eCategory"><option>فواتير</option><option>المنزل</option><option>مواصلات</option><option>تعليم</option><option>صحة</option><option>طعام</option><option>أخرى</option></select></label>
+<label class="field">المبلغ بالجنيه<input id="eAmount" type="number" min="0" step="0.01" required></label>
+<label class="field">الشهر<select id="eMonth"></select></label>
+<div class="actions"><button class="btn" type="submit">＋ إضافة المصروف</button></div>
+</form><p class="note">اكتب أي بند تحتاجه بنفسك، مثل الكهرباء والمياه والغاز والإنترنت والصيانة. تقدر تضيف بنود غير محدودة وتعدلها أو تحذفها.</p></div>
+<div class="card section"><h2>مصروفات الشهر المحدد</h2><div id="expenseList" class="expense-list"></div></div>
+</section>
+<section id="monthly" class="page hidden"><div class="card"><h2>تحليل ومقارنة شهر بشهر</h2><p class="note">المقارنة تعتمد على البنود المسجلة فعلياً لكل شهر. الزيادة تظهر بالأحمر والانخفاض بالأخضر.</p><div class="table-wrap"><table><thead><tr><th>الشهر</th><th>الدخل</th><th>المصروفات</th><th>المتبقي</th><th>فرق المصروفات عن السابق</th><th>التقييم</th></tr></thead><tbody id="monthlyRows"></tbody></table></div></div></section>
+<section id="income" class="page hidden"><div class="card"><h2>إعداد الدخل الشهري</h2><form id="incomeForm" class="formgrid"><label class="field">الدخل بالجنيه<input id="incomeEGP" type="number" min="0" step=".01"></label><label class="field">الدخل بالدولار<input id="incomeUSD" type="number" min="0" step=".01"></label><label class="field">سعر الدولار بالجنيه<input id="rate" type="number" min=".01" step=".01"></label><div class="actions"><button class="btn">حفظ الدخل</button></div></form><p class="note">يتم تحويل الدخل بالدولار إلى جنيه بسعر الصرف الذي تحدده هنا. الدخل المحفوظ يستخدم في مقارنة كل الشهور.</p></div></section>
+<section id="commitments" class="page hidden"><div class="card"><h2>الالتزامات الشهرية</h2><form id="commitForm" class="formgrid"><label class="field">اسم الالتزام<input id="cName" placeholder="قسط، مدرسة، قرض..." required></label><label class="field">المبلغ الشهري<input id="cAmount" type="number" min="0" required></label><label class="field">الشهر<select id="cMonth"></select></label><div class="actions"><button class="btn">إضافة الالتزام</button></div></form><div id="commitList" class="expense-list section"></div><p class="note">الالتزامات تظل منفصلة عن المصروفات اليومية، وتظهر في ملخص الميزانية بعد إضافتها.</p></div></section>
+<section id="backup" class="page hidden"><div class="card"><h2>النسخ الاحتياطي والخصوصية</h2><p class="note">بياناتك محفوظة محلياً في المتصفح على جهازك. صدّر نسخة JSON للاحتفاظ بنسخة أو نقل بياناتك لجهاز آخر.</p><div class="actions"><button class="btn" id="exportBtn">تنزيل نسخة احتياطية</button><label class="btn secondary">استيراد نسخة<input id="importFile" type="file" accept=".json,application/json" hidden></label><button class="btn danger" id="resetBtn">مسح كل البيانات</button></div></div></section>
+<div class="footer">Management · بياناتك محفوظة محلياً على هذا الجهاز</div>
+</div></main></div>
+<script>
+const months=['ديسمبر 2026','يناير 2027','فبراير 2027','مارس 2027','أبريل 2027','مايو 2027','يونيو 2027','يوليو 2027','أغسطس 2027'];
+const key='management-budget-v1';let state=load();
+function blank(){return {incomeEGP:0,incomeUSD:7800,rate:54.37,expenses:[],commitments:[]}}
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(key)||'{}')}}catch{return blank()}}
+function save(){localStorage.setItem(key,JSON.stringify(state));render()}
+const money=n=>(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:0})+' جنيه';
+const $=id=>document.getElementById(id);
+function fillMonths(id){$(id).innerHTML=months.map((m,i)=>`<option value="${i}">${m}</option>`).join('')}
+['monthSelect','eMonth','cMonth'].forEach(fillMonths);
+function month(){return +$('monthSelect').value||0}
+function income(){return (+state.incomeEGP||0)+(+state.incomeUSD||0)*(+state.rate||0)}
+function exps(i){return state.expenses.filter(x=>x.month===i)}
+function total(i){return exps(i).reduce((s,x)=>s+ +x.amount,0)+state.commitments.filter(x=>x.month===i).reduce((s,x)=>s+ +x.amount,0)}
+function render(){
+const i=month(),prev=total(i-1),cur=total(i),inc=income(),rem=inc-cur;
+$('mIncome').textContent=money(inc);$('mExpense').textContent=money(cur);$('mRemain').textContent=money(rem);$('mRemain').className='value '+(rem<0?'red':'green');$('mCount').textContent=exps(i).length+state.commitments.filter(x=>x.month===i).length;
+$('expenseCompare').textContent=i===0?'لا يوجد شهر سابق للمقارنة':`${cur>prev?'زيادة':cur<prev?'انخفاض':'بدون تغيير'} ${money(Math.abs(cur-prev))} عن الشهر السابق`;
+$('monthSummary').innerHTML=`<p>الشهر المحدد: <b>${months[i]}</b></p><p>الدخل المحسوب: <b>${money(inc)}</b></p><p>المصروفات والالتزامات: <b>${money(cur)}</b></p><p>المتبقي: <b class="${rem<0?'red':'green'}">${money(rem)}</b></p><p>${i?`مقارنة بالشهر السابق: ${cur>prev?'المصروفات زادت':cur<prev?'المصروفات قلت':'المصروفات ثابتة'} بمقدار ${money(Math.abs(cur-prev))}.`:'أضف مصروفات الشهر لبدء التحليل.'}</p>`;
+$('expenseList').innerHTML=[...exps(i).map(x=>row(x,'expense')), ...state.commitments.filter(x=>x.month===i).map(x=>row(x,'commit'))].join('')||'<div class="empty">مفيش مصروفات مسجلة للشهر ده. أضف أول بند من النموذج بالأعلى.</div>';
+$('compareRows').innerHTML=(i===0?'<tr><td colspan="5">لا يوجد شهر سابق للمقارنة.</td></tr>':compareItems(i).map(x=>`<tr><td>${esc(x.name)}</td><td>${money(x.a)}</td><td>${money(x.b)}</td><td class="${x.d>0?'neg':x.d<0?'pos':''}">${x.d>0?'+':''}${money(x.d)}</td><td>${x.d>0?'زيادة':x.d<0?'انخفاض':'ثابت'}</td></tr>`).join('')||'<tr><td colspan="5">لا توجد بنود مشتركة للمقارنة.</td></tr>');
+$('monthlyRows').innerHTML=months.map((m,j)=>{let t=total(j),p=j?total(j-1):null,d=j?t-p:null;return `<tr><td>${m}</td><td>${money(inc)}</td><td>${money(t)}</td><td class="${inc-t<0?'neg':'pos'}">${money(inc-t)}</td><td>${j?(d>0?'+':'')+money(d):'—'}</td><td>${j?(d>0?'المصروفات زادت':d<0?'المصروفات قلت':'ثابت'):'بداية الفترة'}</td></tr>`}).join('');
+$('cashChart').innerHTML=months.map((m,j)=>{let v=inc-total(j),h=Math.max(3,Math.min(170,Math.abs(v)/(Math.max(inc,1))*170));return `<div class="barcol"><span class="barval">${Math.round(v/1000)}k</span><div class="bar ${v<0?'negative':''}" style="height:${h}px"></div><span>${m.split(' ')[0]}</span></div>`}).join('');
+$('incomeEGP').value=state.incomeEGP;$('incomeUSD').value=state.incomeUSD;$('rate').value=state.rate;
+$('commitList').innerHTML=state.commitments.map((x,n)=>`<div class="expense-row"><b>${esc(x.name)}</b><span>${money(x.amount)}</span><span>${months[x.month]}</span><span><button class="btn danger" onclick="delCommit(${n})">حذف</button></span></div>`).join('')||'<div class="empty">لا توجد التزامات مسجلة.</div>';
+}
+function row(x,type){let idx=type==='expense'?state.expenses.indexOf(x):state.commitments.indexOf(x);return `<div class="expense-row"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.category||'التزام')}</div></div><b>${money(x.amount)}</b><span class="pill">${type==='expense'?'مصروف':'التزام'}</span><span class="row-actions"><button class="btn danger" onclick="${type==='expense'?'delExpense':'delCommit'}(${idx})">حذف</button></span></div>`}
+function compareItems(i){let names=[...new Set([...exps(i-1),...exps(i)].map(x=>x.name))];return names.map(name=>{let a=exps(i-1).filter(x=>x.name===name).reduce((s,x)=>s+ +x.amount,0),b=exps(i).filter(x=>x.name===name).reduce((s,x)=>s+ +x.amount,0);return{name,a,b,d:b-a}})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function delExpense(n){state.expenses.splice(n,1);save()}function delCommit(n){state.commitments.splice(n,1);save()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(b.dataset.page).classList.remove('hidden');$('pageTitle').textContent=b.textContent.trim()});
+$('monthSelect').onchange=()=>{['eMonth','cMonth'].forEach(id=>$(id).value=month());render()};
+$('expenseForm').onsubmit=e=>{e.preventDefault();state.expenses.push({name:$('eName').value.trim(),category:$('eCategory').value,amount:+$('eAmount').value,month:+$('eMonth').value});e.target.reset();$('eMonth').value=month();save()};
+$('incomeForm').onsubmit=e=>{e.preventDefault();state.incomeEGP=+$('incomeEGP').value;state.incomeUSD=+$('incomeUSD').value;state.rate=+$('rate').value;save()};
+$('commitForm').onsubmit=e=>{e.preventDefault();state.commitments.push({name:$('cName').value.trim(),amount:+$('cAmount').value,month:+$('cMonth').value});e.target.reset();$('cMonth').value=month();save()};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='management-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{try{state={...blank(),...JSON.parse(await e.target.files[0].text())};save();alert('تم استيراد البيانات')}catch{alert('ملف النسخة الاحتياطية غير صالح')}};
+$('resetBtn').onclick=()=>{if(confirm('متأكد إنك عايز تمسح كل البيانات؟')){state=blank();save()}};
+$('eMonth').value=0;$('cMonth').value=0;render();
+</script></body></html>
